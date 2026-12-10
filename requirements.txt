@@ -1,0 +1,8 @@
+pandas
+numpy
+pyarrow
+faker
+duckdb
+clickhouse-connect
+dbt-duckdb
+pytest
