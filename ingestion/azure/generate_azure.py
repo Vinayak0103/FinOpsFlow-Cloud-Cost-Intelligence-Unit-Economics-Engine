@@ -4,6 +4,7 @@ import random
 import uuid
 from datetime import date, timedelta
 from pathlib import Path
+import pandas as pd
 
 #Configuration
 
@@ -166,3 +167,32 @@ print(f"Output file: {OUTPUT_FILE}")
 print(f"Services: {list(services.keys())}")
 print(f"Regions: {len(regions)}")
 print(f"Subscriptions: {len(subscriptions)}")
+
+
+# Convert generated billing records into DataFrame
+df = pd.DataFrame(records)
+
+# Output directory
+output_dir = Path("data/raw/azure")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+# Chunk size
+chunk_size = 200
+
+# Write each chunk separately
+for i, start in enumerate(range(0, len(df), chunk_size)):
+
+    chunk = df.iloc[start:start + chunk_size]
+
+    output_file = output_dir / f"part-{i:03d}.parquet"
+
+    chunk.to_parquet(
+        output_file,
+        engine="pyarrow",
+        index=False
+    )
+
+    print(f"Saved {len(chunk)} rows to {output_file}")
+
+print("Azure data successfully saved in Parquet format!")
+print(f"Total Parquet files: {(len(df) + chunk_size - 1) // chunk_size}")
