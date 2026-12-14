@@ -66,18 +66,29 @@ def make_row():
 
 
 def main():
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--rows", type=int, default=1000)
+    parser.add_argument("--chunk", type=int, default=100_000)
     args = parser.parse_args()
 
-    out = Path("data/raw/aws/aws_cur_sample.csv")
+    numbers = {"lineItem/UsageAmount", "lineItem/UnblendedCost",
+               "lineItem/NetUnblendedCost", "pricing/publicOnDemandCost"}
+    schema = pa.schema(
+        [(c, pa.float64() if c in numbers else pa.string()) for c in make_row()]
+    )
+
+    out = Path("data/raw/aws/aws_cur.parquet")
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(make_row()))
-        writer.writeheader()
-        for _ in range(args.rows):
-            writer.writerow(make_row())
-    print(f"Wrote {args.rows} rows to {out}")
+    with pq.ParquetWriter(out, schema) as writer:
+        for done in range(0, args.rows, args.chunk):
+            size = min(args.chunk, args.rows - done)
+            rows = [make_row() for _ in range(size)]
+            writer.write_table(pa.Table.from_pylist(rows, schema=schema))
+            print(f"{done + size} / {args.rows} rows")
+    print(f"Saved {out}")
 
 
 if __name__ == "__main__":
