@@ -23,4 +23,5 @@ SELECT
     "lineItem/NetUnblendedCost" AS net_unblended_cost,
     "pricing/publicOnDemandCost" AS public_on_demand_cost
 
-FROM main.aws_billing
+FROM {{ source('aws_raw', 'aws_billing') }}
+
