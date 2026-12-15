@@ -10,7 +10,7 @@ import pandas as pd
 
 random.seed(42)
 
-NUMBER_OF_ROWS = 1000
+NUMBER_OF_ROWS = 5_000_000
 
 OUTPUT_DIR = Path("data/raw/azure")
 OUTPUT_FILE = OUTPUT_DIR / "azure_billing.csv"
