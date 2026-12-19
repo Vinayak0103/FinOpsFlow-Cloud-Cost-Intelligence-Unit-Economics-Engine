@@ -10,6 +10,7 @@ from pathlib import Path
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
+from service_categories import SERVICE_MAP
 
 SOURCE = "data/clean/aws/aws_cur_clean.parquet"
 
@@ -19,12 +20,7 @@ FOCUS_COLUMNS = [
     "ChargeCategory", "ConsumedQuantity", "BilledCost", "EffectiveCost", "ListCost",
 ]
 
-# AWS ProductCode -> (FOCUS ServiceName, FOCUS ServiceCategory)
-SERVICES = {
-    "AmazonEC2": ("Amazon EC2", "Compute"),
-    "AmazonS3": ("Amazon S3", "Storage"),
-    "AmazonRDS": ("Amazon RDS", "Databases"),
-}
+SERVICES = SERVICE_MAP
 SCHEMA = pa.schema(
     [(c, pa.timestamp("ms") if c.startswith("ChargePeriod")
       else pa.float64() if c in ("ConsumedQuantity", "BilledCost", "EffectiveCost", "ListCost")
