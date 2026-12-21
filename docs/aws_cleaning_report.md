@@ -1,10 +1,10 @@
 # AWS cleaning report
 
-- Rows read: 5000000
-- Rows written: 5000000
+- Rows read: 10000000
+- Rows written: 10000000
 - Rows dropped (empty or invalid date): 0
-- Empty cost values set to 0 (both cost columns counted): 199798
-- Negative cost values set to 0 (both cost columns counted): 50388
+- Empty cost values set to 0 (both cost columns counted): 400124
+- Negative cost values set to 0 (both cost columns counted): 100560
 - Empty IDs, services or regions set to "unknown": 0
 
 ## Empty values per column
@@ -22,6 +22,6 @@
 | lineItem/ResourceId | 0 | 0 |
 | lineItem/LineItemType | 0 | 0 |
 | lineItem/UsageAmount | 0 | 0 |
-| lineItem/UnblendedCost | 99899 | 0 |
-| lineItem/NetUnblendedCost | 99899 | 0 |
+| lineItem/UnblendedCost | 200062 | 0 |
+| lineItem/NetUnblendedCost | 200062 | 0 |
 | pricing/publicOnDemandCost | 0 | 0 |
