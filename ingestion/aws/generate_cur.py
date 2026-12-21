@@ -23,14 +23,14 @@ TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
 
 
 def make_row():
-    start = datetime(2026, 11, 1) + timedelta(hours=random.randrange(720))
+    start = datetime(2026, 1, 1) + timedelta(hours=random.randrange(334 * 24))
     code = random.choices(list(SERVICES), weights=[60, 25, 15])[0]
     name, prices = SERVICES[code]
     usage_type = random.choice(list(prices))
     account = random.choice(ACCOUNTS)
 
     if code == "AmazonS3":
-        amount = round(random.uniform(1, 100), 4)  # GB-months
+        amount = round(random.uniform(0.1, 1.0), 4)  # GB-months, kept small like the other services
         resource = f"finops-bucket-{random.randrange(1, 50)}"
     else:
         amount = round(random.uniform(0.1, 1.0), 4)  # hours
