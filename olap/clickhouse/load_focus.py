@@ -62,7 +62,7 @@ def main():
 
     pf = pq.ParquetFile(args.file)
     loaded = 0
-    for batch in pf.iter_batches(batch_size=500_000):
+    for batch in pf.iter_batches(batch_size=100_000):
         client.insert_arrow(TABLE, pa.Table.from_batches([batch]))
         loaded += batch.num_rows
         print(f"Loaded {loaded} rows")
