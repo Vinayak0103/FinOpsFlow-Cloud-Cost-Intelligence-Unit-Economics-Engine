@@ -1,0 +1,10 @@
+
+version: 2
+
+sources:
+  - name: aws_raw
+    description: "Raw AWS billing data"
+    schema: main
+    tables:
+      - name: aws_billing
+        description: "AWS Cost and Usage Report data"

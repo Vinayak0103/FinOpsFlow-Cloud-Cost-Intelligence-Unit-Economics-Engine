@@ -1,0 +1,11 @@
+
+version: 2
+
+models:
+  - name: stg_aws_billing
+    description: "Staging model for AWS billing data"
+    columns:
+      - name: payer_account_id
+        description: "AWS payer account identifier"
+        data_tests:
+          - not_null
