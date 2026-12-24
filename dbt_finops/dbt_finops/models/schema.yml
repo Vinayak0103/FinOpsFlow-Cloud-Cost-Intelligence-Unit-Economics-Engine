@@ -1,11 +1,70 @@
-
 version: 2
 
 models:
-  - name: stg_aws_billing
-    description: "Staging model for AWS billing data"
+  - name: stg_focus
+    description: "All FOCUS billing rows (AWS now, Azure once added), one row per charge."
     columns:
-      - name: payer_account_id
-        description: "AWS payer account identifier"
-        data_tests:
+      - name: ProviderName
+        description: "Cloud provider, AWS or Microsoft."
+        tests:
           - not_null
+          - accepted_values:
+              values: ['AWS', 'Microsoft']
+      - name: SubAccountId
+        description: "AWS account ID or Azure subscription ID."
+        tests:
+          - not_null
+      - name: ChargePeriodStart
+        description: "Start of the charge period."
+        tests:
+          - not_null
+      - name: ServiceCategory
+        description: "Standard category: Compute, Storage, Databases, Networking or Other."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Compute', 'Storage', 'Databases', 'Networking', 'Other']
+      - name: ServiceName
+        description: "Cloud service name, for example Amazon EC2 or Virtual Machines."
+        tests:
+          - not_null
+      - name: EffectiveCost
+        description: "Cost after discounts."
+        tests:
+          - not_null
+      - name: BilledCost
+        description: "Cost as billed."
+        tests:
+          - not_null
+
+  - name: cost_by_day
+    description: "Total cost per day and provider."
+    columns:
+      - name: ChargeDate
+        description: "Calendar day of the charge."
+        tests:
+          - not_null
+      - name: effective_cost
+        description: "Sum of EffectiveCost for the day."
+
+  - name: cost_by_account
+    description: "Total cost per account or subscription."
+    columns:
+      - name: SubAccountId
+        description: "AWS account ID or Azure subscription ID."
+        tests:
+          - not_null
+      - name: effective_cost
+        description: "Sum of EffectiveCost for the account."
+
+  - name: cost_by_service_category
+    description: "Total cost per service category and service."
+    columns:
+      - name: ServiceCategory
+        description: "Standard service category."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Compute', 'Storage', 'Databases', 'Networking', 'Other']
+      - name: effective_cost
+        description: "Sum of EffectiveCost for the category and service."
