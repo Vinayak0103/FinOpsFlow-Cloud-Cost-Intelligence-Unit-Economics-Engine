@@ -41,3 +41,40 @@ Python, pandas, PyArrow and Parquet, ClickHouse (Docker), DuckDB, dbt, pytest, A
 | `docs/` | Schema, column guides, cleaning reports, benchmark results |
 
 The data files are large and are never committed. They are created by the scripts.
+
+## How to run
+
+Needs Python 3, Git and Docker Desktop (give Docker about 5 GB of memory). The generated data takes about 2 GB of disk space.
+
+### 1. Setup
+```bash
+git clone https://github.com/Vinayak0103/FinOpsFlow-Cloud-Cost-Intelligence-Unit-Economics-Engine.git
+cd FinOpsFlow-Cloud-Cost-Intelligence-Unit-Economics-Engine
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+echo "CLICKHOUSE_PASSWORD=local_dev_only" > .env
+docker compose up -d
+```
+
+### 2. AWS pipeline (generate, clean, convert to FOCUS), about 3 minutes
+```bash
+python ingestion/aws/scale_to_10m.py --rows 10000000
+```
+This writes `data/focus/aws/aws_focus.parquet` and the cleaning report `docs/aws_cleaning_report.md`.
+
+### 3. Load into ClickHouse
+```bash
+python olap/clickhouse/load_focus.py --file data/focus/aws/aws_focus.parquet --reset
+```
+
+### 4. Speed test
+```bash
+python olap/clickhouse/benchmark.py
+```
+The result is saved in `docs/benchmark_results.md`.
+
+### 5. Tests
+```bash
+python -m pytest tests
+```
