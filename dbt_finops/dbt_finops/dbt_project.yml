@@ -15,6 +15,7 @@ clean-targets: ["target", "dbt_packages"]
 vars:
   focus_files:
     - "../../data/focus/aws/aws_focus.parquet"
+    - "../../data/focus/azure/azure_focus.parquet"
 
 models:
   dbt_finops:
