@@ -8,7 +8,7 @@ from pathlib import Path
 
 import duckdb
 
-FOCUS_FILES = ["data/focus/aws/aws_focus.parquet"]
+FOCUS_FILES = ["data/focus/aws/aws_focus.parquet", "data/focus/azure/azure_focus.parquet"]
 QUERY_FILE = Path("sql/sample_queries.sql")
 RESULT_FILE = Path("docs/query_results.md")
 
