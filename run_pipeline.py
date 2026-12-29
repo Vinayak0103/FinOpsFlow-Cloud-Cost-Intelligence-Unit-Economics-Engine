@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 """
 FinOpsFlow - Main Pipeline Runner
@@ -45,6 +46,3 @@ def main():
 
     print("\nFinOpsFlow pipeline completed successfully!")
 
-
-if __name__ == "__main__":
-    main()

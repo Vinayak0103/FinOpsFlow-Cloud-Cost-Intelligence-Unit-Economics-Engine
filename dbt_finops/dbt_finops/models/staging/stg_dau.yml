@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_dau
+    description: "Daily active users, one row per day and plan."
+    columns:
+      - name: ActivityDate
+        description: "Calendar day."
+        tests:
+          - not_null
+      - name: UserPlan
+        description: "free or premium."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['free', 'premium']
+      - name: ActiveUsers
+        description: "Users active that day on that plan."
+        tests:
+          - not_null
