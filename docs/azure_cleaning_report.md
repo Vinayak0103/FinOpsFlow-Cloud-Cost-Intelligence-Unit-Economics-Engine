@@ -1,26 +1,26 @@
 # Azure Data Cleaning Report
 
-## Summary
+## Overview
 
-- Input Parquet files: 25000
-- Total input rows: 5000000
-- Cleaned rows: 5000000
-- Rejected rows: 0
+- Total Parquet files processed: 25,000
+- Total records received: 5,000,000
+- Records successfully cleaned: 5,000,000
+- Records rejected during cleaning: 0
 
-## Cleaning actions
+## Data Cleaning Operations
 
-- Missing optional text values filled with Unknown: 0
-- Invalid dates detected: 0
-- Invalid numeric values detected: 0
-- Negative costs identified for investigation: 0
+- Missing optional text fields replaced with `Unknown`: 0
+- Invalid date entries found: 0
+- Incorrect or invalid numeric values found: 0
+- Negative cost values flagged for further review: 0
 
-## Output directories
+## Data Storage Locations
 
-- Cleaned data: data/processed/azure/
-- Rejected records: data/rejected/azure/
+- Processed Azure data: `data/processed/azure/`
+- Rejected Azure records: `data/rejected/azure/`
 
-## Negative cost handling
+## Treatment of Negative Costs
 
-Negative costs were retained in the cleaned dataset.
-They should be investigated because they may represent
-credits or billing adjustments.
+Negative cost values were preserved in the cleaned dataset rather than removed.
+
+These values require further examination, as they may indicate cloud billing credits, refunds, or other billing adjustments.
