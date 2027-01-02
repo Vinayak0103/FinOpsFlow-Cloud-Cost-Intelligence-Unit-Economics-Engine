@@ -93,7 +93,7 @@ resource_groups = [
 
 records = []
 
-start_date = date.today() - timedelta(days=30)
+start_date = date(2026, 1, 1)
 
 for i in range(NUMBER_OF_ROWS):
 
@@ -110,10 +110,10 @@ for i in range(NUMBER_OF_ROWS):
 
     rate = random.uniform(*service["RateRange"])
 
-    cost = round(quantity * rate, 2)
+    cost = round(quantity * rate * 0.1, 2)
 
     usage_date = start_date + timedelta(
-        days=random.randint(0, 29)
+        days=random.randint(0, 333)
     )
 
     resource_name = f"{service_name.replace(' ', '').lower()}-{i+1:04d}"
