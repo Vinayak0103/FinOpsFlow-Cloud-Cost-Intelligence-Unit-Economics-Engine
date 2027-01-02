@@ -6,3 +6,7 @@ duckdb
 clickhouse-connect
 dbt-duckdb
 pytest
+
+streamlit
+
+plotly
