@@ -19,6 +19,8 @@ def show(title, figure):
 
 
 by_day = load("select * from cost_by_day order by ChargeDate")
+providers = st.sidebar.multiselect("Cloud provider", ["AWS", "Microsoft"], default=["AWS", "Microsoft"])
+by_day = by_day[by_day["ProviderName"].isin(providers)]
 show("Cost by day: AWS vs Azure",
      px.line(by_day, x="ChargeDate", y="effective_cost", color="ProviderName"))
 
@@ -48,3 +50,11 @@ for a, b in [("ProviderName", "ServiceCategory"), ("ServiceCategory", "ServiceNa
 show("Where the money goes (Sankey)", go.Figure(go.Sankey(
     node=dict(label=labels),
     link=dict(source=sources, target=targets, value=values))))
+
+change = load("select * from waterfall_cost_change where change is not null "
+              "order by ChargeDate desc limit 14").sort_values("ChargeDate")
+show("Day-over-day cost change, last 14 days", go.Figure(go.Waterfall(
+    x=change["ChargeDate"], y=change["change"], measure=["relative"] * len(change))))
+
+st.subheader("Cost spikes")
+st.dataframe(load("select * from anomalies order by charge_date desc"))
